@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Baozistore</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #2457a7;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button, .editar {
+            background: #2457a7;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .excluir {
+            background: #c62828;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2457a7;
+            color: white;
+        }
+
+        .movimentacao {
+            margin-top: 10px;
+        }
+
+        .movimentacao input {
+            width: 90px;
+            padding: 8px;
+        }
+
+        select {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cadastro de Produtos</h1>
+
+    <form th:action="@{/produtos/salvar}" method="post">
+
+        <label>Nome do produto:</label>
+        <input type="text" name="nome" required>
+
+        <label>Preço:</label>
+        <input type="number" name="preco" step="0.01" min="0.01" required>
+
+        <label>Quantidade em estoque:</label>
+        <input type="number" name="quantidadeEstoque" min="0" required>
+
+        <button type="submit">Cadastrar Produto</button>
+
+    </form>
+
+    <h2>Produtos cadastrados</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Ações e movimentação</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="produto : ${produtos}">
+
+                <td th:text="${produto.id}"></td>
+                <td th:text="${produto.nome}"></td>
+                <td th:text="${produto.preco}"></td>
+                <td th:text="${produto.quantidadeEstoque}"></td>
+
+                <td>
+                    <a th:href="@{/produtos/editar/{id}(id=${produto.id})}"
+                       class="editar">Editar</a>
+
+                    <form th:action="@{/produtos/excluir/{id}(id=${produto.id})}"
+                          method="post"
+                          style="display:inline">
+
+                        <button type="submit"
+                                class="excluir"
+                                onclick="return confirm('Deseja excluir este produto?')">
+                            Excluir
+                        </button>
+                    </form>
+
+                    <form th:action="@{/produtos/estoque/{id}(id=${produto.id})}"
+                          method="post"
+                          class="movimentacao">
+
+                        <select name="tipo" required>
+                            <option value="entrada">Entrada</option>
+                            <option value="saida">Saída</option>
+                        </select>
+
+                        <input type="number"
+                               name="quantidade"
+                               min="1"
+                               placeholder="Qtd."
+                               required>
+
+                        <button type="submit">Movimentar</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(produtos)}">
+                <td colspan="5">Nenhum produto cadastrado.</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

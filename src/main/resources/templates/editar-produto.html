@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Produto - Baozistore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1 {
+            color: #2457a7;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+        }
+        button, a {
+            background: #2457a7;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Editar Produto</h1>
+
+    <form th:action="@{/produtos/atualizar}" method="post">
+
+        <input type="hidden" name="id" th:value="${produto.id}">
+
+        <label>Nome do produto:</label>
+        <input type="text" name="nome"
+               th:value="${produto.nome}" required>
+
+        <label>Preço:</label>
+        <input type="number" name="preco"
+               step="0.01" min="0.01"
+               th:value="${produto.preco}" required>
+
+        <label>Quantidade em estoque:</label>
+        <input type="number" name="quantidadeEstoque"
+               min="0"
+               th:value="${produto.quantidadeEstoque}" required>
+
+        <button type="submit">Salvar Alterações</button>
+        <a th:href="@{/produtos}">Voltar</a>
+
+    </form>
+</div>
+</body>
+</html>
